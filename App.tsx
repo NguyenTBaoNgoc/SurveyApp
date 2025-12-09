@@ -1,45 +1,41 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+// App.tsx
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+// Import Types
+import { RootStackParamList } from './src/navigation/types';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+// Import các màn hình (Đảm bảo các file này dùng export default)
+import LoginScreen from './src/screens/LoginScreen';
+import RegisterScreen from './src/screens/RegisterScreen';
+import HomeMain from './src/screens/HomeMain';
+import HomeStats from './src/screens/HomeStats';
+import HomeDetail from './src/screens/HomeDetail';
 
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
+// Tạo Stack
+const Stack = createNativeStackNavigator<RootStackParamList>();
+
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator 
+        initialRouteName="Login" // Màn hình đầu tiên hiện lên
+        screenOptions={{
+          headerShown: false, // Ẩn header mặc định
+          animation: 'slide_from_right', // Hiệu ứng lướt sang phải
+        }}
+      >
+        {/* Nhóm Authentication */}
+        <Stack.Screen name="Login" component={LoginScreen} />
+        <Stack.Screen name="Register" component={RegisterScreen} />
+
+        {/* Nhóm Chức năng chính */}
+        <Stack.Screen name="HomeMain" component={HomeMain} />
+        <Stack.Screen name="HomeStats" component={HomeStats} />
+        <Stack.Screen name="HomeDetail" component={HomeDetail} />
+        
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
