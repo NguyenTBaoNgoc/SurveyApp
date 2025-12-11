@@ -1,16 +1,19 @@
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-// Import cái bộ điều hướng mình vừa làm
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+// Import bộ điều hướng chính
 import AppNavigator from './src/navigation/AppNavigator';
 
 export default function App() {
   return (
-    <>
-      {/* Gọi AppNavigator ra, nó sẽ tự động chạy màn hình đầu tiên (SignIn) */}
+    <SafeAreaProvider>
+      {/* AppNavigator đã chứa tất cả các màn hình (Home, Survey, Result...)
+        Nên ở đây chỉ cần gọi nó ra là xong.
+      */}
       <AppNavigator />
       
-      {/* Thanh trạng thái (pin, sóng, giờ...) */}
       <StatusBar style="auto" />
-    </>
+    </SafeAreaProvider>
   );
 }
