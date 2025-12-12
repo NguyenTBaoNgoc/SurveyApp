@@ -1,0 +1,6 @@
+@SurveyApp.Backend_HostAddress = http://localhost:5285
+
+GET {{SurveyApp.Backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
