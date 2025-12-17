@@ -5643,11 +5643,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "E:\\thuctap\\DuAn\\SurveyApp.Backend\\SurveyApp.Backend.csproj",
+      "projectUniqueName": "E:\\thuctap\\Clone\\SurveyApp_BE\\SurveyApp.Backend.csproj",
       "projectName": "SurveyApp.Backend",
-      "projectPath": "E:\\thuctap\\DuAn\\SurveyApp.Backend\\SurveyApp.Backend.csproj",
+      "projectPath": "E:\\thuctap\\Clone\\SurveyApp_BE\\SurveyApp.Backend.csproj",
       "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
-      "outputPath": "E:\\thuctap\\DuAn\\SurveyApp.Backend\\obj\\",
+      "outputPath": "E:\\thuctap\\Clone\\SurveyApp_BE\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Administrator\\AppData\\Roaming\\NuGet\\NuGet.Config"
