@@ -3,7 +3,7 @@ import axios from 'axios';
 
 // Thay IP 10.133.1.191 của bạn vào đây
 // Port 5285 là port backend của bạn (xem lại trong launchSettings.json nếu khác)
-const BASE_URL = 'http://10.133.1.191:5285/api';
+const BASE_URL = 'http://172.30.57.152:5285/api';
 
 const axiosClient = axios.create({
   baseURL: BASE_URL,

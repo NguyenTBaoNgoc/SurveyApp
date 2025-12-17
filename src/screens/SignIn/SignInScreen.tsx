@@ -10,19 +10,19 @@ const SignInScreen = () => {
   // Dùng <any> cho navigation để tránh lỗi type nếu chưa định nghĩa RootParamList
   const navigation = useNavigation<any>();
 
-  // 1. State lưu dữ liệu (Type inference tự hiểu là string)
-  const [email, setEmail] = useState<string>('');
-  const [password, setPassword] = useState<string>('');
+  // 1. State lưu dữ liệu
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
   // 2. State lưu thông báo lỗi
-  const [emailError, setEmailError] = useState<string>('');
-  const [passwordError, setPasswordError] = useState<string>('');
+  const [emailError, setEmailError] = useState('');
+  const [passwordError, setPasswordError] = useState('');
 
   // 3. State loading
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState(false);
 
   // Hàm kiểm tra tính hợp lệ (Validation)
-  const validateForm = (): boolean => {
+  const validateForm = () => {
     let isValid = true;
 
     // Regex kiểm tra email cơ bản
@@ -62,20 +62,22 @@ const SignInScreen = () => {
       console.log('Đang đăng nhập...');
 
       // Gọi API
-      const res: any = await surveyService.login(email, password);
+      const res = await surveyService.login(email, password);
 
       setLoading(false);
 
-      // Nếu thành công -> Chuyển màn hình
-      Alert.alert("Thành công", `Xin chào ${res.data.fullName}`, [
-        { 
-          text: "OK", 
-          // Sửa lỗi: Bọc lệnh navigate vào trong một hàm mũi tên
-          onPress: () => {
-            navigation.navigate('Home', { userId: res.data.userId }); 
-          }
-        }
-      ]);
+      // --- ĐOẠN ĐÃ SỬA ---
+      // Không hiện Alert nữa, chuyển trang ngay lập tức
+      console.log('Đăng nhập thành công, chuyển hướng Home...');
+
+      // Kiểm tra xem res.data có tồn tại không để tránh lỗi crash app
+      if (res && res.data) {
+        navigation.navigate('Home', { userId: res.data.userId });
+      } else {
+        // Fallback nếu API trả về thành công nhưng thiếu data (tùy chọn)
+        navigation.navigate('Home');
+      }
+
     } catch (error: any) {
       setLoading(false);
       console.error('Lỗi login:', error);
@@ -114,7 +116,7 @@ const SignInScreen = () => {
         <AuthButton
           title={loading ? 'Logging in...' : 'Login'}
           onPress={handleLogin}
-          // Bạn có thể thêm prop disabled vào AuthButton nếu muốn chặn bấm khi đang loading
+        // Bạn có thể thêm prop disabled vào AuthButton nếu muốn chặn bấm khi đang loading
         />
 
         <TouchableOpacity onPress={() => navigation.navigate('ForgotPassword')}>
